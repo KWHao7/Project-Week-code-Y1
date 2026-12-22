@@ -515,26 +515,18 @@ void loop()
   else if (state == ROTATE_360)
   {
     sensors_event_t a, g, temp;
-
     mpu.getEvent(&a, &g, &temp);
-
     unsigned long now = micros();
-
     float dt = (now - lastGyroTime) / 1000000.0;
-
     lastGyroTime = now;
-
     // Remove gyroscope calibration error
     float gyroRate = g.gyro.z - gyroBiasZ;
-
     // Convert radians/second into degrees
     if (fabs(gyroRate) > 0.03)
     {
-      rotationDegrees +=
-        fabs(gyroRate) * dt * 180.0 / PI;
+      rotationDegrees += fabs(gyroRate) * dt * 180.0 / PI;
     }
-
-    if (rotationDegrees >= 350.0)
+    if (rotationDegrees >= 360.0)
     {
       stop_car();
 
